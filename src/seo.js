@@ -27,7 +27,7 @@ const TITLES = {
   'baseboard-calculator': 'Baseboard Calculator: Linear Feet & Pieces',
   'insulation-calculator': 'Insulation Calculator: Bags & R-Value Thickness',
   'deck-calculator': 'Deck Calculator: Deck Boards & Joists',
-  'roofing-calculator': 'Roofing Calculator: Shingles, Underlayment & Ridge Cap',
+  'roofing-calculator': 'Roofing Calculator: Roof Square Footage, Squares & Shingles',
   'stair-calculator': 'Stair Calculator: Risers, Treads, Stringers & Code',
   'framing-calculator': 'Wall Framing Calculator: Studs & Plates',
   'siding-calculator': 'Siding Calculator: Squares & Boxes for a House',

@@ -158,7 +158,7 @@ for (const c of CALCS) {
 </div>
 <p class="print-only print-brand"><img src="/favicon.svg" alt="" width="18" height="18"><span>Estimated with <b>${SITE.name}</b> · ${SITE.url.replace(/^https?:\/\//, '')}</span><span class="print-more">Free calculators for concrete, decks, fences, roofing and more. Estimates only: check product labels and local codes.</span></p>
 <article class="content">
-${content}
+${content.replace(/<table>[\s\S]*?<\/table>/g, '<div class="scroll">$&</div>')}
 ${faqHtml}
 <p class="note">These results are estimates based on standard formulas and common product sizes. Always check the coverage on the product label, and your local building code, before you buy or build.</p>
 </article>

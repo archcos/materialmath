@@ -46,6 +46,17 @@ assert.strictEqual(get('topsoil-calculator', soil, '1 cu ft bags'), 35);
 near(get('topsoil-calculator', { ...soil, waste: 0 }, 'Area 1 ton covers') / FT2, 73.93, 'sq ft per ton at 4 in');
 near(get('topsoil-calculator', { L: 1, W: 1, D: 0.1, waste: 0 }, 'Area 1 tonne covers', null, 'met'), 7.69, 'm² per tonne at 10 cm');
 assert.strictEqual(get('topsoil-calculator', { L: 3, W: 3, D: 0.1, waste: 0.05 }, 'Bulk bags (about 1 tonne)', null, 'met'), 2);
+assert.strictEqual(get('topsoil-calculator', { L: 5, W: 4, D: 0.1, waste: 0.05 }, '25 L bags', null, 'met'), 84);
+// Article tables: [sq ft, depth in, cu yd], [sq ft, 1 coat, 2 coats] and [length, width, rise, squares, bundles]
+for (const [A, D, yd] of [[100, 2, 0.648], [100, 4, 1.296], [100, 6, 1.944], [500, 2, 3.241], [500, 4, 6.481], [500, 6, 9.722], [1000, 2, 6.481], [1000, 4, 12.963], [1000, 6, 19.444]])
+  near(get('topsoil-calculator', { L: ft(A), W: ft(1), D: inch(D), waste: 0.05 }, 'Volume needed', 'vol') / YD3, yd, `topsoil table ${A} sq ft at ${D} in`);
+for (const [A, ...cans] of [[500, 2, 3], [1000, 3, 6], [1500, 5, 9], [2000, 6, 12]])
+  cans.forEach((n, i) => assert.strictEqual(get('paint-calculator', { mode: 2, A: A * FT2, coats: i + 1, cov: 350 * FT2 / GAL }, '1 gallon cans'), n));
+for (const [L, W, rise, sq, bundles] of [[40, 25, 4, 11.595, 35], [40, 25, 6, 12.298, 37], [40, 25, 8, 13.22, 40], [50, 30, 4, 17.393, 53], [50, 30, 6, 18.448, 56], [50, 30, 8, 19.83, 60], [50, 40, 4, 23.19, 70], [50, 40, 6, 24.597, 74], [50, 40, 8, 26.441, 80]]) {
+  const r = { L: ft(L), W: ft(W), pitch: Math.hypot(1, rise / 12), waste: 0.1 };
+  near(get('roofing-calculator', r, 'Roofing squares'), sq, `roof table ${L * W} sq ft at ${rise}/12`);
+  assert.strictEqual(get('roofing-calculator', r, 'Shingle bundles (3 per square)'), bundles);
+}
 assert.strictEqual(get('mulch-calculator', { L: ft(10), W: ft(10), D: inch(3), waste: 0.05 }, '2 cu ft bags'), 14);
 const paver = { L: ft(10), W: ft(10), PL: inch(8), PW: inch(4), gap: 0, base: inch(4), sand: inch(1), waste: 0 };
 assert.strictEqual(get('paver-calculator', paver, 'Pavers needed'), 450);
